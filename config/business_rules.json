@@ -1,0 +1,200 @@
+{
+  "rules": {
+    "tyre_health": {
+      "healthy": {
+        "conditions": [
+          {"attribute": "avg_nsd", "operator": ">=", "value": 3.5},
+          {"attribute": "defect_count", "operator": "=", "value": 0}
+        ],
+        "status": "Healthy",
+        "risk": "Low",
+        "action": "Continue monitoring"
+      },
+      "moderate": {
+        "conditions": [
+          {"attribute": "avg_nsd", "operator": ">=", "value": 2.0},
+          {"attribute": "avg_nsd", "operator": "<", "value": 3.5}
+        ],
+        "status": "Moderate Wear",
+        "risk": "Medium",
+        "action": "Schedule inspection and plan replacement"
+      },
+      "high_risk": {
+        "conditions": [
+          {"attribute": "avg_nsd", "operator": ">=", "value": 1.0},
+          {"attribute": "avg_nsd", "operator": "<", "value": 2.0}
+        ],
+        "status": "High Risk",
+        "risk": "High",
+        "action": "Immediate inspection required, plan replacement"
+      },
+      "critical": {
+        "conditions": [
+          {"attribute": "avg_nsd", "operator": "<", "value": 1.0}
+        ],
+        "status": "Critical",
+        "risk": "Critical",
+        "action": "Immediate removal and replacement required"
+      }
+    },
+    "tyre_status_rules": {
+      "active": {
+        "conditions": [
+          {"attribute": "tyre_status", "operator": "=", "value": "Active"}
+        ],
+        "valid_states": ["Active", "Inactive", "Scrap", "Retread"],
+        "transitions": {
+          "Active": ["Inactive", "Retread", "Scrap"],
+          "Inactive": ["Active", "Scrap"],
+          "Retread": ["Active", "Scrap"],
+          "Scrap": []
+        }
+      }
+    },
+    "claim_rules": {
+      "valid_claim_states": ["Pending", "Approved", "Rejected", "Settled", "Partially Settled"],
+      "auto_approve": {
+        "conditions": [
+          {"attribute": "claim_amount", "operator": "<=", "value": 5000}
+        ],
+        "action": "Auto Approve"
+      }
+    },
+    "inventory_rules": {
+      "low_stock_threshold": 10,
+      "reorder_quantity": 50,
+      "min_quantity": 5,
+      "max_quantity": 200
+    }
+  },
+  "thresholds": {
+    "tyre_healthy_nsd": 3.5,
+    "tyre_unsafe_nsd": 2.0,
+    "tyre_critical_nsd": 1.0,
+    "max_wear_rate": 0.5,
+    "max_defect_count": 5,
+    "high_risk_wear_rate": 0.3,
+    "min_remaining_life_km": 5000,
+    "max_tyre_age_months": 60,
+    "retread_max_count": 3,
+    "claim_max_amount": 100000,
+    "warranty_claim_days": 365,
+    "inspection_frequency_days": 90,
+    "scrap_value_min": 100,
+    "fleet_health_threshold": 70
+  },
+  "rewrite_rules": {
+    "\\btyre\\s+number\\b": "tyre_serial_number",
+    "\\btire\\s+number\\b": "tyre_serial_number",
+    "\\bserial\\s+number\\b": "tyre_serial_number",
+    "\\bserial\\s+no\\b": "tyre_serial_number",
+    "\\bsn\\b": "tyre_serial_number",
+    "\\bvehicle\\s+number\\b": "vehicle_number",
+    "\\bregistration\\s+number\\b": "vehicle_number",
+    "\\bplate\\s+number\\b": "vehicle_number",
+    "\\btyre\\s+id\\b": "tyre_serial_number",
+    "\\btruck\\s+id\\b": "vehicle_id",
+    "\\bfleet\\s+id\\b": "fleet_id",
+    "\\bnsd\\b": "average_nsd",
+    "\\btread\\s+depth\\b": "average_nsd",
+    "\\bnon-skid\\s+depth\\b": "average_nsd",
+    "\\bremaining\\s+tread\\b": "remaining_tread",
+    "\\btyre\\s+condition\\b": "tyre_condition",
+    "\\btyre\\s+health\\b": "tyre_condition",
+    "\\binspection\\s+date\\b": "inspection_date",
+    "\\blast\\s+inspection\\b": "last_inspection_date",
+    "\\bdefect\\s+type\\b": "defect_name",
+    "\\bissue\\s+type\\b": "defect_name",
+    "\\bclaim\\s+amount\\b": "claim_amount",
+    "\\bwarranty\\s+status\\b": "claim_status",
+    "\\bpurchase\\s+cost\\b": "purchase_cost",
+    "\\bunit\\s+cost\\b": "purchase_cost",
+    "\\bsupplier\\s+name\\b": "supplier_name",
+    "\\bvendor\\s+name\\b": "supplier_name",
+    "\\bwarehouse\\s+name\\b": "warehouse_name",
+    "\\bdepot\\s+name\\b": "branch_name",
+    "\\bfleet\\s+name\\b": "fleet_name",
+    "\\bfleet\\s+size\\b": "fleet_id",
+    "\\brisk\\s+score\\b": "analytics_risk_score",
+    "\\bhealth\\s+score\\b": "analytics_risk_score",
+    "\\bcondition\\s+score\\b": "analytics_risk_score",
+    "\\breplacement\\s+priority\\b": "analytics_risk_score",
+    "\\bremaining\\s+life\\b": "remaining_life",
+    "\\bestimated\\s+life\\b": "remaining_life",
+    "\\bkilometres\\s+driven\\b": "tyre_km",
+    "\\bdistance\\s+covered\\b": "running_km",
+    "\\bodometer\\s+reading\\b": "odometer",
+    "\\bfuel\\s+type\\b": "fuel_type",
+    "\\bmanufacturing\\s+date\\b": "manufacturing_date",
+    "\\bproduction\\s+date\\b": "manufacturing_date",
+    "\\binstallation\\s+date\\b": "installation_date",
+    "\\bfitted\\s+date\\b": "installation_date",
+    "\\bremoval\\s+date\\b": "removal_date",
+    "\\bdismount\\s+date\\b": "removal_date",
+    "\\bretread\\s+date\\b": "retread_date",
+    "\\brecap\\s+date\\b": "retread_date",
+    "\\bscrap\\s+date\\b": "scrap_date",
+    "\\bdisposal\\s+date\\b": "scrap_date",
+    "\\btyre\\s+pressure\\b": "tyre_pressure",
+    "\\binflation\\s+pressure\\b": "tyre_pressure",
+    "\\bpsi\\b": "tyre_pressure",
+    "\\btyre\\s+temperature\\b": "tyre_temperature",
+    "\\bwear\\s+rate\\b": "wear_rate",
+    "\\btread\\s+consumption\\b": "wear_rate",
+    "\\bdefect\\s+count\\b": "defect_count",
+    "\\bnumber\\s+of\\s+defects\\b": "defect_count",
+    "\\breplacement\\s+due\\b": "expected_replacement_date",
+    "\\bforecast\\s+date\\b": "expected_replacement_date"
+  },
+  "business_defaults": {
+    "limit": 25,
+    "max_limit": 200,
+    "sort_order": "DESC",
+    "default_sort": "installation_date",
+    "default_tyre_status": "Active",
+    "default_inspection_frequency_days": 90,
+    "max_tyre_age_months": 60,
+    "retread_max_count": 3,
+    "scrap_value_min": 100,
+    "low_stock_threshold": 10,
+    "reorder_quantity": 50,
+    "fleet_health_threshold": 70,
+    "high_risk_wear_rate": 0.3,
+    "max_wear_rate": 0.5,
+    "min_remaining_life_km": 5000,
+    "claim_max_amount": 100000,
+    "warranty_claim_days": 365
+  },
+  "tyre_health_thresholds": {
+    "healthy": 3.5,
+    "moderate": 2.0,
+    "high_risk": 1.0,
+    "critical": 0.5
+  },
+  "unsafe_tyre_thresholds": {
+    "nsd_below": 2.0,
+    "defect_count_above": 2,
+    "wear_rate_above": 0.3,
+    "remaining_life_below": 5000
+  },
+  "claim_rules": {
+    "valid_claim_states": ["Pending", "Approved", "Rejected", "Settled", "Partially Settled"],
+    "auto_approve": {
+      "conditions": [
+        {"attribute": "claim_amount", "operator": "<=", "value": 5000}
+      ],
+      "action": "Auto Approve"
+    },
+    "max_claim_age_days": 365,
+    "claim_required_fields": ["claim_number", "claim_date", "claim_amount", "tyre_serial_number"]
+  },
+  "inventory_rules": {
+    "low_stock_threshold": 10,
+    "reorder_quantity": 50,
+    "min_quantity": 5,
+    "max_quantity": 200,
+    "reorder_trigger": "quantity < low_stock_threshold",
+    "auto_reorder": false,
+    "inventory_statuses": ["In Stock", "Low Stock", "Out of Stock", "On Order"]
+  }
+}

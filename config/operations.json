@@ -1,0 +1,60 @@
+{
+  "operation_keywords": {
+    "COUNT": ["how many", "count", "total", "number of"],
+    "AVERAGE": ["average", "avg", "mean"],
+    "SUM": ["sum", "total cost", "total amount", "sum of"],
+    "MIN": ["minimum", "min", "smallest", "lowest"],
+    "MAX": ["maximum", "max", "largest", "highest"],
+    "COMPARE": ["compare", "vs", "versus", "and", "with", "to", "vs."],
+    "HISTORY": ["history", "historical", "over time", "trend"],
+    "REPORT": ["report", "summary", "overview", "detailed report"],
+    "ANALYTICS": ["analytics", "fleet health", "risk analysis", "performance", "insights"],
+    "DASHBOARD": ["dashboard", "kpi", "metrics", "key metrics", "scorecard"],
+    "PREDICTION": ["predict", "forecast", "will fail", "will need replacement", "upcoming"],
+    "TREND": ["trend", "trends", "over time", "month over month"],
+    "GROUP_BY": ["group by", "by", "per", "grouped by"],
+    "LATEST": ["latest", "newest", "most recent"],
+    "OLDEST": ["oldest", "earliest"],
+    "TOP": ["top", "highest", "best", "max"],
+    "BOTTOM": ["bottom", "lowest", "worst", "min"],
+    "DISTINCT": ["distinct", "unique", "different"],
+    "EXISTS": ["exists", "has", "have", "with"],
+    "KPI": ["kpi", "key performance indicator", "performance metric"],
+    "DISTRIBUTION": ["distribution", "breakdown", "spread", "range"]
+  },
+  "aggregation_types": {
+    "count": ["count", "how many", "number of", "total count"],
+    "sum": ["sum", "total", "sum of", "add"],
+    "avg": ["average", "avg", "mean", "average of"],
+    "min": ["min", "minimum", "smallest", "least"],
+    "max": ["max", "maximum", "largest", "greatest"]
+  },
+  "analytics_operations": {
+    "risk_analysis": ["risk", "risky", "critical", "unhealthy", "dangerous"],
+    "fleet_overview": ["fleet", "overview", "summary", "all tyres", "all tires"],
+    "health_check": ["health", "condition", "status", "current state"],
+    "performance": ["performance", "efficiency", "wear", "consumption"]
+  },
+  "prediction_operations": {
+    "failure_prediction": ["fail", "failure", "breakdown", "burst"],
+    "replacement_prediction": ["replace", "replacement", "expire", "due for"],
+    "life_expectancy": ["remaining life", "life left", "expected life", "projected"]
+  },
+  "compare_operations": {
+    "tyre_comparison": ["compare", "comparison", "versus", "vs", "and"],
+    "attribute_comparison": ["diff", "difference", "better", "worse"]
+  },
+  "list_operations": {
+    "show": ["show", "display", "list", "print", "get", "fetch", "retrieve"],
+    "all": ["all", "everything", "complete", "full"]
+  },
+  "lookup_operations": {
+    "find": ["find", "search", "lookup", "get details", "info on", "about"],
+    "single": ["single", "one", "specific", "particular"]
+  },
+  "dashboard_types": {
+    "overview": ["overview", "summary", "dashboard"],
+    "kpi": ["kpi", "metrics", "key metrics"],
+    "fleet": ["fleet dashboard", "fleet metrics"]
+  }
+}

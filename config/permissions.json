@@ -1,0 +1,26 @@
+{
+  "_comment": "Maps each AI-pipeline intent to the capability required to run it. The gate checks role.capabilities AND plan.features before any DB/RAG/LLM work.",
+  "intent_capability": {
+    "greeting": "knowledge",
+    "general": "knowledge",
+    "knowledge": "knowledge",
+    "follow_up": "knowledge",
+    "db_info": "database_info",
+    "tyre_lookup": "tyre_lookup",
+    "compare": "tyre_lookup",
+    "merged_knowledge": "tyre_lookup",
+    "count_query": "analytics",
+    "analytics": "analytics",
+    "predictive": "predictions",
+    "replacement_rank": "predictions",
+    "recommendation": "recommendations",
+    "db_query": "db_query"
+  },
+  "public_capabilities": ["knowledge"],
+  "rate_limited_intents": [
+    "general", "knowledge", "follow_up", "db_info", "tyre_lookup",
+    "compare", "merged_knowledge", "count_query", "analytics",
+    "predictive", "replacement_rank", "recommendation", "db_query"
+  ],
+  "free_intents": ["greeting"]
+}

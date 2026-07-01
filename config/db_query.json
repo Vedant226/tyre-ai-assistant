@@ -1,0 +1,148 @@
+{
+  "_comment": "Configuration for the Universal Database Intelligence Engine. The engine is schema-DRIVEN (it introspects the live DB), and this file only supplies the things schema introspection cannot know: human synonyms for tables, the set of columns that act as the multi-tenant key, explicit tenant overrides for odd tables, and which tables are sensitive enough to need a specific capability. NEW tables are supported automatically; add an entry here only to improve naming or tighten access.",
+
+  "tenant_columns": [
+    "tp_entity_id",
+    "entity_id",
+    "rt_entity_id",
+    "owner_entity_id"
+  ],
+  "_tenant_columns_note": "Checked in this order on each table. The first one present becomes that table's tenant key and is matched against the user's entity_id (vehicles.tp_entity_id space). Remove a column here if its id space differs from the transporter entity id.",
+
+  "tenant_anchor": {
+    "table": "vehicles",
+    "tenant_column": "tp_entity_id"
+  },
+  "_tenant_anchor_note": "Fallback tenancy: a table with no direct tenant column but a foreign key (declared or implied by a *_id column) to this anchor table is scoped through it. Mirrors how tyre_history_log scopes via vehicles.",
+
+  "tenant_overrides": {
+    "tyre_dealer_branches": {"via_fk": {"column": "dealer_id", "ref_table": "tyre_dealers", "ref_column": "id", "ref_tenant_column": "entity_id"}}
+  },
+
+  "attribute_aliases": {
+    "_comment": "HINTS only — phrase -> candidate column fragments. The resolver uses one only if the fragment matches a REAL column on the target table (schema-aware), so unknown fields never resolve to the primary key.",
+    "serial number": ["serial_no", "serial_number", "tyre_serial_number"],
+    "serial no": ["serial_no", "serial_number"],
+    "serial": ["serial_no", "serial_number"],
+    "email id": ["email"],
+    "email address": ["email"],
+    "email": ["email"],
+    "contact number": ["contact_number", "contact", "mobile_number"],
+    "contact": ["contact", "contact_number", "mobile_number"],
+    "mobile number": ["mobile_number", "contact_number", "contact"],
+    "mobile": ["mobile_number", "contact", "contact_number"],
+    "phone number": ["contact_number", "contact", "mobile_number"],
+    "phone": ["contact", "contact_number", "mobile_number"],
+    "gst number": ["gst_number", "gst_no", "gstin"],
+    "gst no": ["gst_number", "gst_no", "gstin"],
+    "gstin": ["gstin", "gst_number", "gst_no"],
+    "gst": ["gst_number", "gst_no", "gstin"],
+    "registration number": ["vehicle_no", "registration_number", "reg_no"],
+    "registration": ["vehicle_no", "registration_number"],
+    "vehicle number": ["vehicle_no"],
+    "reg no": ["vehicle_no", "registration_number"],
+    "invoice number": ["invoice_number", "invoice_no"],
+    "invoice no": ["invoice_number", "invoice_no"],
+    "invoice": ["invoice_number", "invoice_no"],
+    "sku": ["sku", "sku_label", "sku_id"],
+    "brand": ["brand", "brand_name", "brand_id"],
+    "size": ["size", "tyre_size"],
+    "name": ["name", "company_name", "branch_name", "dealer_name"],
+    "rfid": ["rfid", "rfid_no", "rfid_tag"],
+    "dot code": ["dot_code", "dot"],
+    "dot": ["dot_code", "dot"],
+    "chassis number": ["chassis_no", "chassis_number"],
+    "chassis": ["chassis_no", "chassis_number"],
+    "po number": ["po_number", "po_no", "purchase_order_no"],
+    "city": ["city", "town"],
+    "state": ["state", "province"],
+    "region": ["region"],
+    "status": ["status", "request_status", "current_status"],
+    "nsd": ["avg_nsd"],
+    "km": ["tyre_km", "vehicle_km"]
+  },
+
+  "table_synonyms": {
+    "tyre_details": ["tyre", "tyre detail"],
+    "engineers": ["engineer", "tyre engineer", "field engineer", "staff"],
+    "transporters": ["transporter", "fleet owner", "fleet operator"],
+    "transporter_drivers": ["driver", "drivers"],
+    "tr_dealers": ["dealer", "transporter dealer"],
+    "tyre_dealers": ["tyre dealer", "dealer company"],
+    "tyre_dealer_branches": ["branch", "dealer branch", "branches"],
+    "transporters_branch": ["transporter branch"],
+    "scrap_dealers": ["scrap dealer", "scrap buyer"],
+    "retreaders": ["retreader", "retread vendor"],
+    "vehicles": ["vehicle", "truck", "lorry", "fleet vehicle"],
+    "vehicle_trailers": ["trailer", "trailers"],
+    "claim_requests": ["claim", "claims", "pending claim", "warranty claim"],
+    "tyre_dealer_claim_requests": ["dealer claim"],
+    "suppliers": ["supplier", "vendor"],
+    "buyer_details": ["buyer", "buyers"],
+    "scrap_tyres_batch": ["scrap batch", "scrap record", "scrap"],
+    "sold_tyres": ["sold tyre", "sold tyres"],
+    "retreader_inventory": ["retread inventory"],
+    "tyre_dealer_branch_stock": ["stock", "inventory", "branch stock"],
+    "tyre_brands": ["tyre brand", "brand"],
+    "tyre_models": ["tyre model", "model"],
+    "vehicle_models": ["vehicle model"],
+    "vehicle_manufacturers": ["vehicle manufacturer", "vehicle make"],
+    "attendance": ["attendance"],
+    "expense": ["expense", "expenses"],
+    "tyre_retread_history": ["retreading history", "retread history"],
+    "tyre_removal_details": ["tyre removal", "removed tyre"],
+    "tyre_replacement_requests": ["replacement request", "tyre replacement"]
+  },
+
+  "canonical_tables": {
+    "_comment": "Entity -> the canonical/current business table. A small tie-break preference only; exact/alias/normalized name matches always win regardless.",
+    "vehicle": "vehicles",
+    "tyre": "tyre_details",
+    "engineer": "engineers",
+    "dealer": "tr_dealers",
+    "branch": "tyre_dealer_branches",
+    "claim": "claim_requests",
+    "transporter": "transporters",
+    "driver": "transporter_drivers",
+    "retreader": "retreaders",
+    "supplier": "suppliers",
+    "vehicle_type": "vehicle_types",
+    "vehicle_model": "vehicle_models"
+  },
+
+  "demote_keywords": [
+    "history", "backup", "archive", "temp", "tmp", "upload", "mapping",
+    "log", "snapshot", "copy", "old", "bak", "del", "mgrt", "fitment",
+    "dec", "jan"
+  ],
+  "_demote_note": "A table whose name contains one of these is pushed BELOW its canonical sibling UNLESS the same word appears in the user query (then it is boosted, so 'tyre history' -> tyre_history_log). Never demotes an exact/alias/normalized name match.",
+
+  "data_verbs": [
+    "show", "list", "get", "give", "display", "find", "fetch", "view",
+    "how many", "count", "number of", "total", "who is", "who manages",
+    "which", "what are", "details", "detail", "info", "information",
+    "pending", "active", "inactive", "in ", "from ", "all ", "top "
+  ],
+
+  "sensitive_tables": {
+    "tyre_details": "tyre_lookup",
+    "tyre_details_history": "tyre_lookup",
+    "tyre_history_log": "tyre_lookup",
+    "tyre_scan_details": "tyre_lookup",
+    "sold_tyres": "tyre_lookup",
+    "tyre_details_*": "tyre_lookup",
+    "claim_requests": "claims",
+    "customer_claim_requests": "claims",
+    "tyre_dealer_claim_requests": "claims",
+    "claim*": "claims",
+    "*inventory*": "inventory",
+    "*_stock": "inventory",
+    "tyre_dealer_branch_stock": "inventory",
+    "scrap*": "scrap",
+    "standalone_scrap_dealers": "scrap",
+    "retread*": "retread",
+    "retreader*": "retread",
+    "rtd_*": "retread"
+  },
+  "default_capability": "db_query"
+}

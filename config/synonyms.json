@@ -1,0 +1,685 @@
+{
+  "spell_corrections": {
+    "tyre": "tyre",
+    "tire": "tyre",
+    "tires": "tyres",
+    "tyres": "tyres",
+    "vehical": "vehicle",
+    "vechile": "vehicle",
+    "vehcle": "vehicle",
+    "inspecion": "inspection",
+    "inspction": "inspection",
+    "inspektion": "inspection",
+    "defect": "defect",
+    "defectt": "defect",
+    "deffect": "defect",
+    "waranty": "warranty",
+    "warrnty": "warranty",
+    "guarantee": "warranty",
+    "supplier": "supplier",
+    "suplier": "supplier",
+    "suppllier": "supplier",
+    "purchase": "purchase",
+    "purchace": "purchase",
+    "purcase": "purchase",
+    "inventory": "inventory",
+    "inventry": "inventory",
+    "inventor": "inventory",
+    "scrap": "scrap",
+    "scrapp": "scrap",
+    "retread": "retread",
+    "retred": "retread",
+    "retrad": "retread",
+    "recap": "retread",
+    "branche": "branch",
+    "branchh": "branch",
+    "fleet": "fleet",
+    "fleat": "fleet",
+    "serial": "serial",
+    "seriel": "serial",
+    "serail": "serial",
+    "number": "number",
+    "nubmer": "number",
+    "numbr": "number",
+    "odometer": "odometer",
+    "odometre": "odometer",
+    "odomiter": "odometer",
+    "kilometre": "kilometer",
+    "kilometres": "kilometers",
+    "kms": "km",
+    "milometer": "odometer",
+    "treadwear": "tread wear"
+  },
+  "attribute_synonyms": {
+    "tyre_serial_number": [
+      "serial number", "serial no", "sn", "tyre serial", "tyre number", "barcode", "rfid", "asset number",
+      "tyre id", "tyre code", "tyre identifier", "tyre with serial number", "tyre whose serial number",
+      "serial starts with", "serial ends with", "serial contains", "tyre sn"
+    ],
+    "vehicle_number": [
+      "vehicle number", "registration number", "plate number", "license plate", "truck number", "fleet number",
+      "vehicle registration", "reg number", "number plate", "vehicle plate"
+    ],
+    "tyre_brand": [
+      "brand", "make", "manufacturer", "company", "tyre brand", "tire brand", "product make",
+      "brand name", "maker", "manufacturer name"
+    ],
+    "tyre_model": [
+      "model", "product name", "type name", "version", "tyre model", "tire model", "series", "model name"
+    ],
+    "tyre_size": [
+      "size", "dimension", "section width", "tyre size", "tire size", "rim size", "diameter", "width"
+    ],
+    "tyre_type": [
+      "type", "construction", "radial", "bias", "cross-ply", "tyre type", "tire type", "ply type"
+    ],
+    "ply_rating": [
+      "ply rating", "ply", "load rating", "strength", "ply count", "layer rating"
+    ],
+    "load_index": [
+      "load index", "load capacity", "max load", "load rating", "carrying capacity"
+    ],
+    "speed_rating": [
+      "speed rating", "speed index", "max speed", "speed class", "speed symbol"
+    ],
+    "manufacturing_date": [
+      "manufacturing date", "date of manufacture", "production date", "dot date",
+      "manufactured on", "prod date", "made on", "production day"
+    ],
+    "installation_date": [
+      "installation date", "fitted date", "mount date", "installed on", "fitted on", "mounting date"
+    ],
+    "removal_date": [
+      "removal date", "dismount date", "taken off date", "removed on", "uninstalled date"
+    ],
+    "tyre_position": [
+      "position", "wheel position", "axle position", "front-left", "rear-right",
+      "placement", "location on vehicle", "wheel location", "axle location"
+    ],
+    "tyre_status": [
+      "status", "condition", "state", "health status", "life stage", "tyre state",
+      "current status", "tyre condition", "tyre health"
+    ],
+    "average_nsd": [
+      "avg nsd", "average tread depth", "mean tread", "tread depth average",
+      "tyre health", "remaining tread", "tread left", "usable tread",
+      "tyre life", "life remaining", "tread remaining", "average depth"
+    ],
+    "tread_depth_left": [
+      "left tread depth", "outer left", "nsd left", "left side tread", "left measurement"
+    ],
+    "tread_depth_center": [
+      "center tread depth", "middle tread", "nsd center", "centre tread", "middle measurement"
+    ],
+    "tread_depth_right": [
+      "right tread depth", "outer right", "nsd right", "right side tread", "right measurement"
+    ],
+    "standard_nsd": [
+      "standard nsd", "original tread depth", "new nsd", "initial tread", "original depth",
+      "manufacturer tread", "brand new depth"
+    ],
+    "tyre_pressure": [
+      "pressure", "psi", "bar", "inflation", "air pressure", "tyre pressure", "tire pressure",
+      "inflation pressure", "air inflation"
+    ],
+    "tyre_temperature": [
+      "temperature", "heat", "tyre temp", "tire temp", "running temp", "operating temperature"
+    ],
+    "tyre_km": [
+      "tyre kilometres", "tyre mileage", "distance travelled", "km driven",
+      "running km", "current km", "distance covered", "tyre distance"
+    ],
+    "wear_rate": [
+      "wear rate", "rate of wear", "mm per 1000km", "tread wear rate", "consumption rate",
+      "wear speed", "tread loss rate"
+    ],
+    "remaining_life": [
+      "remaining life", "estimated life", "remaining km", "life left", "projected life",
+      "km remaining", "estimated remaining", "life expectancy"
+    ],
+    "retread_count": [
+      "retread count", "recap count", "times retreaded", "number of retreads", "retread number"
+    ],
+    "scrap_value": [
+      "scrap value", "salvage value", "resale value", "disposal value", "junk value"
+    ],
+    "vehicle_id": [
+      "vehicle id", "truck id", "fleet id", "asset id", "unit number", "vehicle identifier"
+    ],
+    "vehicle_make": [
+      "make", "vehicle brand", "truck make", "manufacturer", "auto maker"
+    ],
+    "vehicle_model": [
+      "vehicle model", "truck model", "model name", "vehicle type name"
+    ],
+    "vehicle_year": [
+      "year", "manufacturing year", "model year", "registration year", "production year"
+    ],
+    "fleet_type": [
+      "fleet type", "vehicle class", "category", "fleet category", "vehicle group"
+    ],
+    "odometer": [
+      "odometer", "vehicle odometer", "total km", "chassis km", "odometer reading",
+      "mileage reading", "distance meter"
+    ],
+    "fuel_type": [
+      "fuel type", "diesel", "petrol", "cng", "electric", "fuel", "energy source"
+    ],
+    "inspection_date": [
+      "inspection date", "date of inspection", "check date", "survey date",
+      "inspection day", "checked on"
+    ],
+    "inspector_name": [
+      "inspector", "inspector name", "checked by", "surveyor", "auditor", "examiner"
+    ],
+    "inspection_type": [
+      "inspection type", "check type", "routine", "emergency", "annual", "periodic",
+      "maintenance inspection", "scheduled check"
+    ],
+    "inspection_result": [
+      "result", "inspection result", "pass/fail", "recommendation",
+      "latest report", "last check", "recent inspection", "current condition",
+      "last health report", "inspection outcome"
+    ],
+    "inspection_notes": [
+      "notes", "comments", "remarks", "observations", "findings", "feedback"
+    ],
+    "defect_severity": [
+      "severity", "criticality", "impact", "priority", "seriousness", "severity level"
+    ],
+    "defect_description": [
+      "description", "details", "explanation", "defect details", "issue description"
+    ],
+    "claim_number": [
+      "claim number", "claim id", "reference number", "case number", "claim ref"
+    ],
+    "claim_date": [
+      "claim date", "date filed", "submission date", "filed on", "claim submission"
+    ],
+    "claim_status": [
+      "claim status", "approved", "rejected", "pending", "settled", "partially settled",
+      "claim state"
+    ],
+    "warranty_start": [
+      "warranty start date", "warranty begin", "coverage start", "warranty commencement"
+    ],
+    "warranty_end": [
+      "warranty end date", "warranty expiry", "coverage end", "warranty expiration",
+      "valid until"
+    ],
+    "warranty_terms": [
+      "warranty terms", "conditions", "coverage details", "warranty conditions"
+    ],
+    "inventory_quantity": [
+      "quantity", "stock count", "available", "on-hand", "stock level", "inventory level"
+    ],
+    "inventory_location": [
+      "location", "warehouse", "depot", "storage area", "stock location", "bin"
+    ],
+    "purchase_order_number": [
+      "po number", "purchase order", "order number", "po", "order reference"
+    ],
+    "purchase_date": [
+      "purchase date", "order date", "buy date", "acquisition date", "procurement date"
+    ],
+    "purchase_cost": [
+      "purchase cost", "buy price", "unit cost", "acquisition cost", "purchase price"
+    ],
+    "supplier_name": [
+      "supplier name", "vendor", "seller", "dealer", "distributor", "provider"
+    ],
+    "supplier_contact": [
+      "supplier contact", "phone", "email", "address", "contact person", "vendor contact"
+    ],
+    "retread_date": [
+      "retread date", "recap date", "refurbished date", "retreaded on"
+    ],
+    "retread_cost": [
+      "retread cost", "recap cost", "refurbishment cost", "retread price"
+    ],
+    "retread_provider": [
+      "retread provider", "recap vendor", "retread shop", "retreading service"
+    ],
+    "scrap_date": [
+      "scrap date", "disposal date", "retired date", "scrapped on"
+    ],
+    "scrap_reason": [
+      "scrap reason", "reason for scrap", "disposal reason", "scrap cause"
+    ],
+    "branch_name": [
+      "branch name", "branch", "depot", "site", "location name", "office"
+    ],
+    "branch_city": [
+      "city", "town", "area", "locality", "municipality"
+    ],
+    "branch_state": [
+      "state", "province", "territory", "region", "division"
+    ],
+    "fleet_id": [
+      "fleet id", "fleet number", "group id", "fleet code"
+    ],
+    "fleet_name": [
+      "fleet name", "group name", "division", "fleet designation"
+    ],
+    "analytics_risk_score": [
+      "risk score", "health index", "condition score", "replacement priority",
+      "risk level", "health rating"
+    ],
+    "average_fleet_nsd": [
+      "fleet average nsd", "mean tread depth", "fleet tread average", "overall tread"
+    ],
+    "cost_per_km": [
+      "cost per km", "operating cost", "tyre cost per km", "cpk", "running cost per km"
+    ],
+    "expected_replacement_date": [
+      "replacement date", "due date", "forecast date", "expected replacement",
+      "replacement due", "projected replacement"
+    ],
+    "defect_count": [
+      "number of defects", "issue count", "total defects", "defect total"
+    ],
+    "current_status": [
+      "current status", "state", "health status", "current condition"
+    ],
+    "last_inspection_date": [
+      "last inspection", "most recent inspection", "latest check", "last check",
+      "previous inspection"
+    ],
+    "vehicle_odometer": [
+      "vehicle odometer", "total km", "chassis km", "vehicle distance"
+    ],
+    "running_km": [
+      "running km", "current km", "distance covered", "travelled km"
+    ],
+    "inspection_status": [
+      "inspection status", "check status", "survey status", "audit status"
+    ],
+    "purchase_price": [
+      "purchase price", "buy price", "cost price", "acquisition price"
+    ],
+    "supplier_id": [
+      "supplier id", "vendor id", "seller id", "supplier code"
+    ],
+    "invoice_number": [
+      "invoice number", "bill number", "reference number", "invoice id"
+    ],
+    "claim_reference": [
+      "claim reference", "reference number", "claim id", "case reference"
+    ],
+    "warehouse_name": [
+      "warehouse", "store", "depot", "godown", "storage facility"
+    ],
+    "branch_id": [
+      "branch id", "branch code", "location id", "branch identifier"
+    ],
+    "vehicle_type": [
+      "vehicle type", "truck type", "bus type", "vehicle category"
+    ],
+    "tyre_condition": [
+      "condition", "tyre health", "wear level", "state", "general condition"
+    ],
+    "failure_reason": [
+      "failure reason", "cause of failure", "failure cause", "root cause"
+    ],
+    "recommended_action": [
+      "recommendation", "action", "suggestion", "advice", "proposed action"
+    ],
+    "remaining_tread": [
+      "remaining tread", "tread left", "usable tread", "tread remaining", "leftover tread"
+    ],
+    "health_index": [
+      "health score", "condition index", "tyre health", "health rating"
+    ],
+    "claim_amount": [
+      "claim amount", "claimed value", "cost", "reimbursement", "settlement",
+      "claim value", "settled amount"
+    ],
+    "defect_name": [
+      "defect name", "defect type", "issue", "problem", "failure mode", "defect category"
+    ]
+  },
+  "entity_synonyms": {
+    "tyre": [
+      "tire", "rubber", "tyre asset", "tread", "wheel", "pneumatic tyre",
+      "front tyre", "rear tyre", "spare tyre", "mounted tyre", "running tyre"
+    ],
+    "vehicle": [
+      "truck", "bus", "car", "fleet vehicle", "commercial vehicle", "trailer",
+      "unit", "asset", "tractor", "trailer head", "prime mover", "container",
+      "tipper", "tanker", "LCV", "HCV"
+    ],
+    "inspection": [
+      "check", "survey", "audit", "tyre inspection", "vehicle inspection",
+      "assessment", "evaluation", "review", "examination", "PDI",
+      "pre-delivery inspection", "routine inspection", "daily inspection",
+      "trip inspection", "pre-trip", "post-trip", "maintenance inspection",
+      "periodic inspection", "scheduled inspection", "spot check", "health check"
+    ],
+    "inspection_details": [
+      "inspection detail", "inspection result", "check details", "findings",
+      "measurements", "readings", "data points", "inspection report",
+      "inspection reading", "inspection values"
+    ],
+    "defect": [
+      "issue", "problem", "failure", "fault", "anomaly", "damage", "wear",
+      "crack", "bulge", "cut", "sidewall cut", "tread separation",
+      "bead damage", "belt damage", "stone drilling", "shoulder wear",
+      "heel toe wear", "cupping", "uneven wear", "center wear", "edge wear",
+      "burst", "blister", "chunking"
+    ],
+    "defect_master": [
+      "defect catalog", "defect library", "defect type", "defect code",
+      "failure mode", "defect classification", "issue type"
+    ],
+    "claim": [
+      "warranty claim", "insurance claim", "reimbursement", "settlement",
+      "case", "filing", "request", "replacement claim"
+    ],
+    "warranty": [
+      "guarantee", "coverage", "protection plan", "warranty period",
+      "warranty terms", "manufacturer warranty"
+    ],
+    "inventory": [
+      "stock", "warehouse", "store", "inventory item", "stock item",
+      "supply", "reserve", "godown", "depot", "yard", "stockyard"
+    ],
+    "supplier": [
+      "vendor", "dealer", "distributor", "manufacturer", "seller",
+      "provider", "OEM", "original equipment manufacturer"
+    ],
+    "purchase": [
+      "order", "procurement", "buy", "acquisition", "invoice", "transaction",
+      "purchase order", "po", "receiving"
+    ],
+    "branch": [
+      "depot", "location", "site", "office", "outlet", "facility",
+      "terminal", "yard"
+    ],
+    "fleet": [
+      "fleet group", "division", "fleet segment", "company fleet",
+      "vehicle pool", "transportation fleet", "truck fleet", "operations",
+      "transport division", "business unit", "route", "customer fleet"
+    ],
+    "retread": [
+      "recap", "refurbish", "retreading service", "retreaded tyre",
+      "remanufactured tyre", "retread process"
+    ],
+    "scrap": [
+      "disposal", "waste", "salvage", "junk", "retirement", "end-of-life",
+      "decommissioned tyre", "scrap tyre"
+    ],
+    "user": [
+      "employee", "staff", "operator", "engineer", "inspector", "manager",
+      "fleet manager", "transport manager", "admin", "administrator",
+      "store manager", "maintenance manager", "procurement manager",
+      "driver", "mechanic", "technician", "supervisor", "dispatcher"
+    ],
+    "company": [
+      "organisation", "enterprise", "corporation", "business", "firm",
+      "group", "holding", "parent company"
+    ]
+  },
+  "operation_synonyms": {
+    "COUNT": [
+      "how many", "count", "total", "number of", "how much", "count of",
+      "total number", "what is the count", "how many are there"
+    ],
+    "AVERAGE": [
+      "average", "avg", "mean", "on average", "typically", "normally",
+      "mostly", "usually", "average of", "mean of"
+    ],
+    "SUM": [
+      "sum", "total cost", "total amount", "sum of", "add", "total of",
+      "cumulative", "combined total"
+    ],
+    "MIN": [
+      "minimum", "min", "smallest", "lowest", "least", "minimum value",
+      "lowest value", "least value"
+    ],
+    "MAX": [
+      "maximum", "max", "largest", "highest", "greatest", "maximum value",
+      "highest value"
+    ],
+    "COMPARE": [
+      "compare", "vs", "versus", "and", "with", "to", "difference between",
+      "better", "worse", "more", "less", "higher", "lower", "above", "below",
+      "greater than", "less than", "equal", "same", "different"
+    ],
+    "HISTORY": [
+      "history", "historical", "over time", "trend", "past", "previous",
+      "old", "aged", "timeline"
+    ],
+    "REPORT": [
+      "report", "summary", "overview", "detailed report", "briefing",
+      "status report", "health report", "analytics report"
+    ],
+    "ANALYTICS": [
+      "analytics", "fleet health", "risk analysis", "performance",
+      "insights", "breakdown", "distribution", "statistics", "utilization",
+      "evaluation"
+    ],
+    "DASHBOARD": [
+      "dashboard", "kpi", "metrics", "key metrics", "scorecard", "performance board"
+    ],
+    "PREDICTION": [
+      "predict", "forecast", "will fail", "will need replacement",
+      "upcoming", "projected", "expected", "anticipate"
+    ],
+    "TREND": [
+      "trend", "trends", "over time", "month over month", "year over year",
+      "pattern", "direction", "movement"
+    ],
+    "GROUP_BY": [
+      "group by", "by", "per", "grouped by", "categorised by", "classified by"
+    ],
+    "LATEST": [
+      "latest", "newest", "most recent", "current", "fresh", "recent"
+    ],
+    "OLDEST": [
+      "oldest", "earliest", "first", "initial"
+    ],
+    "TOP": [
+      "top", "highest", "best", "max", "top performing", "best performing"
+    ],
+    "BOTTOM": [
+      "bottom", "lowest", "worst", "min", "worst performing", "poor performing"
+    ],
+    "DISTINCT": [
+      "distinct", "unique", "different", "unique values", "without duplicates"
+    ],
+    "EXISTS": [
+      "exists", "has", "have", "with", "having", "containing"
+    ],
+    "KPI": [
+      "kpi", "key performance indicator", "performance metric", "business metric"
+    ],
+    "DISTRIBUTION": [
+      "distribution", "breakdown", "spread", "range", "dispersion", "variation"
+    ],
+    "LIST": [
+      "list", "show", "display", "give me", "show me", "can I see", "get",
+      "fetch", "retrieve", "find", "locate", "search", "display all",
+      "list all", "show all"
+    ]
+  },
+  "time_synonyms": {
+    "today": ["today", "current day", "this day"],
+    "yesterday": ["yesterday", "previous day"],
+    "this_week": ["this week", "current week", "this week's"],
+    "last_week": ["last week", "previous week", "past week"],
+    "this_month": ["this month", "current month", "this month's"],
+    "last_month": ["last month", "previous month", "past month"],
+    "current": ["current", "present", "active", "ongoing"],
+    "historical": ["historical", "past", "old", "legacy"],
+    "recent": ["recent", "latest", "new", "fresh"],
+    "between": ["between", "from", "to", "range", "spanning"],
+    "before": ["before", "prior to", "earlier than", "up to"],
+    "after": ["after", "later than", "following", "subsequent to"]
+  },
+  "comparison_synonyms": {
+    "better": ["better", "best", "higher", "greater", "superior", "improved"],
+    "worse": ["worse", "worst", "lower", "less", "inferior", "declined"],
+    "more": ["more", "greater", "higher", "larger", "increased"],
+    "less": ["less", "fewer", "lower", "smaller", "decreased"],
+    "above": ["above", "over", "higher than", "more than", "greater than"],
+    "below": ["below", "under", "lower than", "less than", "fewer than"],
+    "equal": ["equal", "same", "identical", "equivalent", "as"],
+    "different": ["different", "unlike", "not same", "varies"]
+  },
+  "ranking_synonyms": {
+    "top_performing": ["top", "best", "highest", "excellent", "outstanding"],
+    "poor_performing": ["bottom", "worst", "lowest", "critical", "urgent", "risky"],
+    "healthy": ["healthy", "good", "safe", "fit", "sound"],
+    "risky": ["risky", "dangerous", "unsafe", "critical", "high risk"],
+    "critical": ["critical", "severe", "extreme", "urgent", "immediate"]
+  },
+  "filter_synonyms": {
+    "active": ["active", "enabled", "running", "live", "on"],
+    "inactive": ["inactive", "disabled", "stopped", "off", "dormant"],
+    "pending": ["pending", "awaiting", "undecided", "in progress"],
+    "completed": ["completed", "done", "finished", "closed", "finalised"],
+    "approved": ["approved", "authorised", "accepted", "granted"],
+    "rejected": ["rejected", "denied", "declined", "refused"],
+    "assigned": ["assigned", "allocated", "designated", "earmarked"],
+    "unassigned": ["unassigned", "not assigned", "free", "available", "idle"],
+    "mounted": ["mounted", "fitted", "installed", "on vehicle"],
+    "removed": ["removed", "uninstalled", "dismounted", "taken off"],
+    "installed": ["installed", "fitted", "mounted", "placed"]
+  },
+  "analytics_synonyms": {
+    "breakdown": ["breakdown", "break-up", "split", "division", "categorisation"],
+    "distribution": ["distribution", "spread", "range", "frequency"],
+    "summary": ["summary", "overview", "synopsis", "executive summary"],
+    "statistics": ["statistics", "stats", "data", "figures", "metrics"],
+    "trend": ["trend", "pattern", "direction", "movement", "tendency"],
+    "forecast": ["forecast", "prediction", "projection", "estimation"],
+    "utilization": ["utilization", "usage", "consumption", "deployment"],
+    "performance": ["performance", "efficiency", "productivity", "output"]
+  },
+  "domain_synonyms": {
+    "heel_toe_wear": ["heel toe wear", "heel-toe wear", "scalloping"],
+    "shoulder_wear": ["shoulder wear", "edge wear", "outer edge wear"],
+    "center_wear": ["center wear", "centre wear", "middle wear"],
+    "cupping": ["cupping", "cup wear", "diagonal wear"],
+    "feathering": ["feathering", "sawtooth wear", "ribbed wear"],
+    "river_wear": ["river wear", "channel wear", "groove wear"],
+    "bead_damage": ["bead damage", "bead cut", "bead tear"],
+    "belt_separation": ["belt separation", "belt shift", "ply separation"],
+    "sidewall_crack": ["sidewall crack", "sidewall cut", "sidewall damage"],
+    "stone_drilling": ["stone drilling", "stone puncture", "stone damage"],
+    "casing_failure": ["casing failure", "casing split", "casing burst"]
+  },
+  "transport_synonyms": {
+    "route": ["route", "path", "itinerary", "course"],
+    "trip": ["trip", "journey", "run", "round", "tour"],
+    "haul": ["haul", "carriage", "transport", "freight"],
+    "dispatch": ["dispatch", "send", "ship", "forward"],
+    "loading": ["loading", "load", "cargo", "freight"],
+    "unloading": ["unloading", "unload", "delivery", "offloading"],
+    "delivery": ["delivery", "drop", "handover", "consignment"]
+  },
+  "negative_synonyms": {
+    "without": ["without", "lacking", "devoid of", "no", "not having"],
+    "excluding": ["excluding", "except", "but", "apart from"],
+    "not": ["not", "no", "never", "none"]
+  },
+  "question_synonyms": {
+    "why": ["why", "reason", "cause", "purpose"],
+    "when": ["when", "what time", "which date", "on what day"],
+    "who": ["who", "whom", "which person", "by whom"],
+    "where": ["where", "which location", "at what place"],
+    "which": ["which", "what", "which one", "which of"],
+    "whose": ["whose", "belonging to whom", "of whom"],
+    "how_many": ["how many", "how much", "count of", "number of"],
+    "how_often": ["how often", "frequency", "how regularly"]
+  },
+  "business_phrases": {
+    "tyres_needing_replacement": {
+      "intent": "analytics",
+      "filters": {
+        "remaining_life": "low",
+        "avg_nsd": "critical"
+      }
+    },
+    "high_risk_tyres": {
+      "intent": "analytics",
+      "filters": {
+        "analytics_risk_score": "high"
+      }
+    },
+    "pending_claims": {
+      "intent": "lookup",
+      "filters": {
+        "claim_status": "pending"
+      }
+    },
+    "latest_inspection": {
+      "intent": "lookup",
+      "sort": "inspection_date",
+      "order": "desc"
+    },
+    "tyres_without_defects": {
+      "intent": "analytics",
+      "filters": {
+        "defect_count": "zero"
+      }
+    }
+  },
+  "abbreviations": {
+    "PO": "purchase order",
+    "GRN": "goods receipt note",
+    "NSD": "non-skid depth",
+    "TBR": "truck and bus radial",
+    "PCR": "passenger car radial",
+    "OEM": "original equipment manufacturer",
+    "DOT": "department of transportation",
+    "VIN": "vehicle identification number",
+    "KM": "kilometer",
+    "KMS": "kilometers",
+    "ODO": "odometer",
+    "PSI": "pounds per square inch"
+  },
+  "units": {
+    "km": ["km", "kilometer", "kilometre", "kms", "kilometers", "kilometres"],
+    "mm": ["mm", "millimeter", "millimetre"],
+    "psi": ["psi", "pounds per square inch"],
+    "bar": ["bar", "bars"],
+    "days": ["day", "days", "d"],
+    "months": ["month", "months", "mo"],
+    "years": ["year", "years", "yr", "yrs"]
+  },
+  "boolean_synonyms": {
+    "with": ["with", "having", "containing", "including"],
+    "without": ["without", "excluding", "not having", "lacking"],
+    "only": ["only", "just", "solely", "exclusively"],
+    "except": ["except", "excluding", "apart from", "but"]
+  },
+  "contextual_synonyms": {
+    "tyre": {
+      "pressure": "tyre_pressure",
+      "temperature": "tyre_temperature",
+      "life": "remaining_life",
+      "health": "average_nsd",
+      "wear": "wear_rate"
+    },
+    "vehicle": {
+      "pressure": "hydraulic_pressure",
+      "temperature": "engine_temperature",
+      "life": "vehicle_age",
+      "health": "fleet_type",
+      "wear": "vehicle_condition"
+    },
+    "workshop": {
+      "pressure": "air_compressor_pressure",
+      "temperature": "ambient_temperature"
+    }
+  },
+  "intent_synonyms": {
+    "lookup": ["find", "locate", "search", "get", "fetch", "display", "list", "give me", "show me", "can I see", "retrieve"],
+    "analytics": ["analyse", "analyze", "evaluate", "assess", "review", "investigate"],
+    "count": ["count", "total", "how many", "number of"],
+    "compare": ["compare", "contrast", "difference", "versus", "vs"],
+    "history": ["history", "historical", "timeline", "chronology"],
+    "prediction": ["predict", "forecast", "project", "expect"]
+  }
+}

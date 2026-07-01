@@ -1,0 +1,38 @@
+{
+  "free_guest": {
+    "label": "Free Guest",
+    "daily_messages": 10,
+    "monthly_messages": -1,
+    "features": ["knowledge"],
+    "exports": false,
+    "advanced_analytics": false
+  },
+  "member": {
+    "label": "Member",
+    "daily_messages": 20,
+    "monthly_messages": -1,
+    "features": ["knowledge", "tyre_lookup", "analytics", "recommendations"],
+    "exports": false,
+    "advanced_analytics": false
+  },
+  "professional": {
+    "label": "Professional",
+    "daily_messages": 100,
+    "monthly_messages": -1,
+    "features": [
+      "knowledge", "tyre_lookup", "analytics", "predictions",
+      "recommendations", "reports", "database_info", "inventory",
+      "retread", "scrap", "claims", "db_query"
+    ],
+    "exports": true,
+    "advanced_analytics": true
+  },
+  "enterprise": {
+    "label": "Enterprise",
+    "daily_messages": -1,
+    "monthly_messages": -1,
+    "features": ["*"],
+    "exports": true,
+    "advanced_analytics": true
+  }
+}

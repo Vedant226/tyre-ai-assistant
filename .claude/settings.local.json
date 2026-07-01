@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(timeout 180 venv/Scripts/python.exe \"C:/Users/hp/AppData/Local/Temp/claude/c--Users-hp-OneDrive-Desktop-tyre-ai-assistant/eb5df904-66db-444a-b20a-6c694e787fa9/scratchpad/smoke.py\")",
+      "Bash(PYTHONPATH=. venv/Scripts/python.exe -c \"import py_compile,glob,sys; errs=[]; [errs.append\\(\\(f,str\\(e\\)\\)\\) for f in glob.glob\\('*.py'\\)+glob.glob\\('ai/*.py'\\)+glob.glob\\('handlers/*.py'\\) for e in [None] if \\(py_compile.compile\\(f,doraise=True\\) and False\\) or False]\")",
+      "Bash(python -c \"import streamlit; print\\('ver', streamlit.__version__\\)\")",
+      "Bash(venv/Scripts/python.exe -c ' *)",
+      "Bash(venv/Scripts/python.exe \"C:/Users/hp/AppData/Local/Temp/claude/C--Users-hp-OneDrive-Desktop-tyre-ai-assistant/129c5faf-0e58-4e17-a833-b0263de2ad37/scratchpad/test_guest_persistence.py\")",
+      "Bash(venv/Scripts/python.exe -m py_compile app.py)",
+      "Bash(rm -f /tmp/stlog.txt)",
+      "Bash(venv/Scripts/python.exe -m streamlit run app.py --server.headless true --server.port 8501)",
+      "Bash(echo \"launched streamlit, pid $!\")",
+      "Bash(venv/Scripts/python.exe \"C:/Users/hp/AppData/Local/Temp/claude/C--Users-hp-OneDrive-Desktop-tyre-ai-assistant/129c5faf-0e58-4e17-a833-b0263de2ad37/scratchpad/test_apptest_e2e.py\")",
+      "Bash(grep -vE \"^\\\\s*$\")",
+      "Bash(grep -vE \"ScriptRunContext|This warning|^\\\\s*$\")",
+      "Bash(venv/Scripts/python.exe \"C:/Users/hp/AppData/Local/Temp/claude/C--Users-hp-OneDrive-Desktop-tyre-ai-assistant/129c5faf-0e58-4e17-a833-b0263de2ad37/scratchpad/test_login_regression.py\")",
+      "Bash(PYTHONIOENCODING=utf-8 venv/Scripts/python.exe \"C:/Users/hp/AppData/Local/Temp/claude/C--Users-hp-OneDrive-Desktop-tyre-ai-assistant/129c5faf-0e58-4e17-a833-b0263de2ad37/scratchpad/test_login_regression.py\")",
+      "Bash(curl -s -o /dev/null -w \"GET /_stcore/health -> HTTP %{http_code}\\\\n\" http://localhost:8501/_stcore/health)",
+      "Bash(./venv/Scripts/python.exe \"C:/Users/hp/AppData/Local/Temp/claude/C--Users-hp-OneDrive-Desktop-tyre-ai-assistant/19e68f52-29d1-4493-8a66-66ac81502288/scratchpad/probe_schema.py\")",
+      "Bash(./venv/Scripts/python.exe \"C:/Users/hp/AppData/Local/Temp/claude/C--Users-hp-OneDrive-Desktop-tyre-ai-assistant/19e68f52-29d1-4493-8a66-66ac81502288/scratchpad/probe2.py\")",
+      "Bash(./venv/Scripts/python.exe \"C:/Users/hp/AppData/Local/Temp/claude/C--Users-hp-OneDrive-Desktop-tyre-ai-assistant/19e68f52-29d1-4493-8a66-66ac81502288/scratchpad/probe3.py\")",
+      "Bash(./venv/Scripts/python.exe -m pytest tests/test_db_authorization.py -q)",
+      "Bash(./venv/Scripts/python.exe tests/test_row_level_security_live.py)",
+      "Bash(./venv/Scripts/python.exe -m py_compile app.py database.py access/*.py)",
+      "Bash(./venv/Scripts/python.exe -c \"import database; from access import data_scope, db_authorization, db_planner, user_context, auth, gate, permissions, config_loader; print\\('imports OK'\\); print\\('data_access domains:', list\\(config_loader.data_access\\(\\)['domains'].keys\\(\\)\\)\\)\")"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_comment": "Schema-aware data-access map. Each intent that needs the database resolves to a DATA DOMAIN. A domain names its base table, the capability required to read it, and HOW to scope rows for a given role. The planner is schema-aware: it verifies the base table and the scope columns actually exist (via live introspection) before generating SQL — so the system extends to new tables by config, not by code branches.",
+
+  "intent_domain": {
+    "tyre_lookup": "tyres",
+    "compare": "tyres",
+    "merged_knowledge": "tyres",
+    "count_query": "tyres",
+    "analytics": "tyres",
+    "predictive": "tyres",
+    "replacement_rank": "tyres",
+    "recommendation": "tyres",
+    "db_info": "schema_info"
+  },
+
+  "non_db_intents": ["greeting", "general", "knowledge", "follow_up"],
+
+  "domains": {
+    "tyres": {
+      "label": "Tyre history & condition",
+      "capability": "tyre_lookup",
+      "base_table": "tyre_history_log",
+      "scope_columns": {
+        "vehicle": "vehicle_id",
+        "tyre": "tyre_id"
+      },
+      "entity_scope": {
+        "join_table": "vehicles",
+        "join_on": "vehicles.id = tyre_history_log.vehicle_id",
+        "entity_column": "vehicles.tp_entity_id"
+      }
+    },
+    "schema_info": {
+      "label": "Database capability / schema description",
+      "capability": "database_info",
+      "base_table": null,
+      "scope_columns": {},
+      "entity_scope": null
+    }
+  },
+
+  "role_scope_strategy": {
+    "all": "unrestricted",
+    "organization": "entity",
+    "assigned": "assigned",
+    "self": "assigned",
+    "none": "blocked"
+  }
+}

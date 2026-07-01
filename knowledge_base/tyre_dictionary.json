@@ -1,0 +1,127 @@
+{
+    "corrections": {
+        "vehical": "vehicle",
+        "vehicale": "vehicle",
+        "vehcile": "vehicle",
+        "vechile": "vehicle",
+
+        "misaligment": "misalignment",
+        "misallignment": "misalignment",
+        "allignment": "alignment",
+        "aligment": "alignment",
+
+        "sholder": "shoulder",
+        "centre": "center",
+        "centere": "center",
+
+        "retreding": "retreading",
+        "retreadingg": "retreading",
+        "retreadng": "retreading",
+
+        "tyer": "tyre",
+        "tyeres": "tyres",
+
+        "infltion": "inflation",
+        "deflationn": "deflation",
+
+        "weel": "wheel",
+        "stearing": "steering",
+
+        "bursted": "burst",
+        "brust": "burst",
+
+        "odometere": "odometer",
+        "milage": "mileage",
+
+        "nsdd": "nsd",
+        "twii": "twi",
+        "pcrr": "pcr",
+        "tbrr": "tbr"
+    },
+
+    "abbreviations": {
+        "nsd": "non skid depth",
+        "twi": "tread wear indicator",
+        "pcr": "passenger car radial",
+        "tbr": "truck bus radial",
+        "otr": "off the road tyre",
+        "tpms": "tyre pressure monitoring system",
+        "rpm": "revolutions per minute",
+        "psi": "pounds per square inch"
+    },
+
+    "synonyms": {
+        "display": "show",
+        "view": "show",
+        "check": "show",
+        "inspect": "show",
+
+        "replace": "replacement",
+        "change": "replacement",
+
+        "damage": "defect",
+        "fault": "defect",
+        "problem": "issue",
+
+        "vehicle misalignment": "wheel alignment",
+        "wheel misalignment": "wheel alignment",
+
+        "centre wear": "center wear"
+    },
+
+    "noise_words": [
+        "bro",
+        "bhai",
+        "please",
+        "pls",
+        "plz",
+        "kindly",
+        "sir",
+        "actually",
+        "just",
+        "ek",
+        "baar",
+        "na",
+        "to",
+        "pleasee",
+        "can",
+        "could",
+        "would",
+        "hey",
+        "hi"
+    ],
+
+    "technical_terms": [
+        "tyre",
+        "wheel",
+        "vehicle",
+        "nsd",
+        "tread",
+        "groove",
+        "lug",
+        "shoulder",
+        "bead",
+        "belt",
+        "sidewall",
+        "casing",
+        "carcass",
+        "retreading",
+        "inflation",
+        "deflation",
+        "camber",
+        "caster",
+        "toe",
+        "alignment",
+        "wheel alignment",
+        "center wear",
+        "shoulder wear",
+        "irregular wear",
+        "radial",
+        "bias",
+        "pressure",
+        "mileage",
+        "odometer",
+        "rotation",
+        "inspection"
+    ]
+}

@@ -1,0 +1,1859 @@
+{
+  "tyre": {
+    "aliases": [
+      "tire",
+      "rubber",
+      "tyre asset",
+      "tire asset",
+      "front tyre",
+      "front tire",
+      "rear tyre",
+      "rear tire",
+      "left tyre",
+      "left tire",
+      "right tyre",
+      "right tire",
+      "spare tyre",
+      "spare tire",
+      "mounted tyre",
+      "mounted tire",
+      "running tyre",
+      "running tire",
+      "fitted tyre",
+      "fitted tire",
+      "removed tyre",
+      "removed tire",
+      "old tyre",
+      "old tire",
+      "new tyre",
+      "new tire"
+    ],
+    "synonyms": [
+      "tread",
+      "wheel",
+      "rubber tire",
+      "rubber tyre",
+      "pneumatic tire",
+      "pneumatic tyre",
+      "radial",
+      "bias",
+      "cross-ply"
+    ],
+    "business_keywords": [
+      "NSD",
+      "tread depth",
+      "non-skid depth",
+      "retread",
+      "scrap",
+      "inflation",
+      "pressure",
+      "psi",
+      "mileage",
+      "wear",
+      "health",
+      "condition",
+      "position",
+      "serial number",
+      "barcode",
+      "RFID",
+      "remaining life",
+      "wear rate",
+      "defect count"
+    ],
+    "plural": "tyres",
+    "confidence": 1.0,
+    "description": "A tyre is the primary asset tracked in the fleet management system. It undergoes inspections, has defects, can be retreaded or scrapped, and is associated with a vehicle.",
+    "related_entities": [
+      "vehicle",
+      "inspection",
+      "defect",
+      "retread",
+      "scrap",
+      "claim",
+      "warranty",
+      "inventory",
+      "purchase"
+    ],
+    "canonical_table": "tyre_details",
+    "primary_identifier": "serial_no",
+    "identifier_candidates": [
+      "serial_no",
+      "tyre_id",
+      "id",
+      "uuid",
+      "rfid",
+      "barcode"
+    ],
+    "default_sort": "tyre_id",
+    "default_display": [
+      "tyre_id",
+      "serial_no",
+      "brand",
+      "size",
+      "avg_nsd",
+      "status"
+    ],
+    "important_attributes": [
+      "average_nsd",
+      "tyre_pressure",
+      "tyre_km",
+      "wear_rate",
+      "remaining_life",
+      "retread_count",
+      "defect_count",
+      "status"
+    ],
+    "canonical_entity": "tyre",
+    "candidate_tables": [
+      "tyre_details",
+      "tyres",
+      "tbl_tyre",
+      "tyre_master",
+      "tyre_history_log"
+    ],
+    "business_category": "asset",
+    "lifecycle_stage": "in_service",
+    "default_relationships": [
+      {
+        "entity": "vehicle",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "inspection",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "defect",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "retread",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "scrap",
+        "relationship": "one_to_one"
+      },
+      {
+        "entity": "claim",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "warranty",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "inventory",
+        "relationship": "one_to_one"
+      },
+      {
+        "entity": "purchase",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "count",
+      "compare",
+      "analytics",
+      "history",
+      "prediction",
+      "inspection",
+      "replacement",
+      "retread",
+      "scrap",
+      "claim"
+    ],
+    "business_actions": [
+      "inspect",
+      "replace",
+      "assign",
+      "retread",
+      "scrap",
+      "transfer",
+      "claim"
+    ],
+    "query_examples": [
+      "Show tyre A123456",
+      "Show tyre health",
+      "Latest inspection",
+      "Replace tyre",
+      "Show tyre history",
+      "Compare tyre 203 and 210",
+      "How many tyres have 0 NSD?",
+      "Top 5 risky tyres"
+    ]
+  },
+  "vehicle": {
+    "aliases": [
+      "truck",
+      "bus",
+      "car",
+      "fleet vehicle",
+      "commercial vehicle",
+      "trailer",
+      "tractor",
+      "trailer head",
+      "prime mover",
+      "container",
+      "tipper",
+      "tanker",
+      "LCV",
+      "HCV",
+      "heavy vehicle",
+      "light vehicle",
+      "tractor-trailer"
+    ],
+    "synonyms": [
+      "unit",
+      "asset",
+      "transport",
+      "rig",
+      "lorry",
+      "haulage",
+      "trucking unit"
+    ],
+    "business_keywords": [
+      "registration",
+      "plate number",
+      "fleet id",
+      "odometer",
+      "fuel type",
+      "make",
+      "model",
+      "chassis",
+      "engine",
+      "capacity",
+      "gross weight"
+    ],
+    "plural": "vehicles",
+    "confidence": 1.0,
+    "description": "A vehicle is a physical asset that carries tyres and is part of the fleet. It is the primary context for tyre usage and movement.",
+    "related_entities": [
+      "tyre",
+      "fleet",
+      "branch",
+      "inspection",
+      "claim",
+      "warranty"
+    ],
+    "canonical_table": "vehicles",
+    "primary_identifier": "vehicle_number",
+    "identifier_candidates": [
+      "vehicle_number",
+      "registration_no",
+      "vehicle_id",
+      "id",
+      "fleet_id",
+      "chassis_no"
+    ],
+    "default_sort": "vehicle_id",
+    "default_display": [
+      "vehicle_id",
+      "vehicle_number",
+      "make",
+      "model",
+      "odometer",
+      "fleet_type"
+    ],
+    "important_attributes": [
+      "odometer",
+      "fuel_type",
+      "fleet_type",
+      "vehicle_make",
+      "vehicle_model",
+      "vehicle_year"
+    ],
+    "canonical_entity": "vehicle",
+    "candidate_tables": [
+      "vehicles",
+      "tbl_vehicle",
+      "vehicle_master",
+      "fleet_vehicles"
+    ],
+    "business_category": "asset",
+    "lifecycle_stage": "in_service",
+    "default_relationships": [
+      {
+        "entity": "tyre",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "fleet",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "branch",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "inspection",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "claim",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "warranty",
+        "relationship": "one_to_many"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "history",
+      "analytics",
+      "count",
+      "compare"
+    ],
+    "business_actions": [
+      "assign",
+      "transfer",
+      "inspect",
+      "service",
+      "replace_tyre"
+    ],
+    "query_examples": [
+      "Show vehicle number RJ14AB1234",
+      "Show vehicle history",
+      "How many vehicles in fleet?",
+      "Compare vehicle 101 and 102"
+    ]
+  },
+  "inspection": {
+    "aliases": [
+      "check",
+      "survey",
+      "audit",
+      "tyre inspection",
+      "vehicle inspection",
+      "PDI",
+      "pre-delivery inspection",
+      "routine inspection",
+      "daily inspection",
+      "trip inspection",
+      "pre-trip",
+      "post-trip",
+      "maintenance inspection",
+      "periodic inspection",
+      "scheduled inspection",
+      "spot check",
+      "health check"
+    ],
+    "synonyms": [
+      "assessment",
+      "evaluation",
+      "review",
+      "examination",
+      "diagnostic",
+      "verification"
+    ],
+    "business_keywords": [
+      "inspection date",
+      "inspector",
+      "result",
+      "pass/fail",
+      "recommendation",
+      "notes",
+      "findings",
+      "observations",
+      "measurements",
+      "tread depth readings",
+      "pressure readings"
+    ],
+    "plural": "inspections",
+    "confidence": 0.95,
+    "description": "An inspection is a formal check performed on a tyre or vehicle to assess condition, record measurements, and identify defects.",
+    "related_entities": [
+      "tyre",
+      "vehicle",
+      "defect",
+      "inspection_details",
+      "branch",
+      "user"
+    ],
+    "canonical_table": "inspections",
+    "primary_identifier": "inspection_id",
+    "identifier_candidates": [
+      "inspection_id",
+      "id",
+      "inspection_number"
+    ],
+    "default_sort": "inspection_date",
+    "default_display": [
+      "inspection_id",
+      "inspection_date",
+      "inspector_name",
+      "inspection_type",
+      "inspection_result"
+    ],
+    "important_attributes": [
+      "inspection_date",
+      "inspector_name",
+      "inspection_type",
+      "inspection_result",
+      "inspection_notes",
+      "last_inspection_date"
+    ],
+    "canonical_entity": "inspection",
+    "candidate_tables": [
+      "inspections",
+      "tbl_inspection",
+      "inspection_log"
+    ],
+    "business_category": "event",
+    "lifecycle_stage": "inspection",
+    "default_relationships": [
+      {
+        "entity": "tyre",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "vehicle",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "defect",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "inspection_details",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "branch",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "user",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "count",
+      "analytics",
+      "history",
+      "report"
+    ],
+    "business_actions": [
+      "perform",
+      "schedule",
+      "review",
+      "record",
+      "generate_report"
+    ],
+    "query_examples": [
+      "Show last inspection",
+      "Latest inspection for tyre 203",
+      "Inspection report",
+      "How many inspections in April?",
+      "Pending inspections"
+    ]
+  },
+  "inspection_details": {
+    "aliases": [
+      "inspection detail",
+      "inspection result",
+      "check details",
+      "inspection report",
+      "inspection reading",
+      "inspection readings",
+      "inspection measurement",
+      "inspection measurements",
+      "inspection data",
+      "inspection values",
+      "last inspection",
+      "latest inspection",
+      "inspection findings"
+    ],
+    "synonyms": [
+      "findings",
+      "observations",
+      "measurements",
+      "recordings",
+      "data points",
+      "readings"
+    ],
+    "business_keywords": [
+      "measured NSD",
+      "tread depth readings",
+      "pressure",
+      "temperature",
+      "condition",
+      "spot readings",
+      "individual readings"
+    ],
+    "plural": "inspection_details",
+    "confidence": 0.9,
+    "description": "Inspection details capture the granular data points recorded during an inspection, such as individual tread depth measurements, pressure, and temperature.",
+    "related_entities": [
+      "inspection",
+      "tyre"
+    ],
+    "canonical_table": "inspection_details",
+    "primary_identifier": "inspection_detail_id",
+    "identifier_candidates": [
+      "inspection_detail_id",
+      "id",
+      "inspection_id"
+    ],
+    "default_sort": "inspection_id",
+    "default_display": [
+      "tyre_id",
+      "inspection_id",
+      "position",
+      "tread_depth_left",
+      "tread_depth_center",
+      "tread_depth_right"
+    ],
+    "important_attributes": [
+      "tread_depth_left",
+      "tread_depth_center",
+      "tread_depth_right",
+      "average_nsd",
+      "tyre_pressure",
+      "tyre_temperature"
+    ],
+    "canonical_entity": "inspection_details",
+    "candidate_tables": [
+      "inspection_details",
+      "inspection_readings",
+      "measurements"
+    ],
+    "business_category": "event_data",
+    "lifecycle_stage": "inspection",
+    "default_relationships": [
+      {
+        "entity": "inspection",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "tyre",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "analytics"
+    ],
+    "business_actions": [
+      "record",
+      "review",
+      "analyze"
+    ],
+    "query_examples": [
+      "Show readings for tyre 203",
+      "Inspection measurement for tyre 205",
+      "Latest inspection details"
+    ]
+  },
+  "defect": {
+    "aliases": [
+      "issue",
+      "problem",
+      "failure",
+      "fault",
+      "anomaly",
+      "damage",
+      "wear",
+      "crack",
+      "bulge",
+      "cut",
+      "sidewall cut",
+      "tread separation",
+      "bead damage",
+      "belt damage",
+      "stone drilling",
+      "shoulder wear",
+      "heel toe wear",
+      "cupping",
+      "uneven wear",
+      "center wear",
+      "edge wear",
+      "burst",
+      "blister",
+      "chunking",
+      "tear",
+      "puncture",
+      "leak",
+      "sidewall damage",
+      "tread chunking",
+      "irregular wear",
+      "flat spot"
+    ],
+    "synonyms": [
+      "defect",
+      "failure mode",
+      "malfunction",
+      "breakdown",
+      "abnormality"
+    ],
+    "business_keywords": [
+      "defect name",
+      "severity",
+      "criticality",
+      "description",
+      "root cause",
+      "location",
+      "detection method"
+    ],
+    "plural": "defects",
+    "confidence": 0.95,
+    "description": "A defect represents any abnormality or failure observed on a tyre or vehicle during inspection or operation.",
+    "related_entities": [
+      "defect_master",
+      "inspection",
+      "tyre",
+      "claim"
+    ],
+    "canonical_table": "defects",
+    "primary_identifier": "defect_id",
+    "identifier_candidates": [
+      "defect_id",
+      "id",
+      "defect_code"
+    ],
+    "default_sort": "defect_id",
+    "default_display": [
+      "defect_id",
+      "defect_name",
+      "severity",
+      "tyre_id",
+      "inspection_id"
+    ],
+    "important_attributes": [
+      "defect_name",
+      "defect_severity",
+      "defect_description",
+      "failure_reason",
+      "defect_count"
+    ],
+    "canonical_entity": "defect",
+    "candidate_tables": [
+      "defects",
+      "tbl_defect",
+      "defect_log"
+    ],
+    "business_category": "observation",
+    "lifecycle_stage": "defect",
+    "default_relationships": [
+      {
+        "entity": "defect_master",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "inspection",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "tyre",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "claim",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "count",
+      "analytics"
+    ],
+    "business_actions": [
+      "identify",
+      "classify",
+      "repair",
+      "claim"
+    ],
+    "query_examples": [
+      "Show tyres with shoulder wear",
+      "Defects found in last inspection",
+      "How many tyres have cuts?",
+      "High severity defects"
+    ]
+  },
+  "defect_master": {
+    "aliases": [
+      "defect catalog",
+      "defect library",
+      "defect type",
+      "defect code",
+      "defect classification",
+      "defect list",
+      "defect dictionary"
+    ],
+    "synonyms": [
+      "failure mode",
+      "defect classification",
+      "issue type",
+      "defect category"
+    ],
+    "business_keywords": [
+      "defect name",
+      "defect code",
+      "description",
+      "category",
+      "severity level",
+      "root cause category"
+    ],
+    "plural": "defect_masters",
+    "confidence": 0.9,
+    "description": "The defect master is a reference table that standardises defect types, codes, and severity levels across the organisation.",
+    "related_entities": [
+      "defect"
+    ],
+    "canonical_table": "defect_master",
+    "primary_identifier": "defect_master_id",
+    "identifier_candidates": [
+      "defect_master_id",
+      "id",
+      "defect_code"
+    ],
+    "default_sort": "defect_name",
+    "default_display": [
+      "defect_code",
+      "defect_name",
+      "category",
+      "severity_level"
+    ],
+    "important_attributes": [
+      "defect_name",
+      "defect_code",
+      "category",
+      "severity"
+    ],
+    "canonical_entity": "defect_master",
+    "candidate_tables": [
+      "defect_master",
+      "defect_types",
+      "tbl_defect_master"
+    ],
+    "business_category": "master_data",
+    "lifecycle_stage": "defect",
+    "default_relationships": [
+      {
+        "entity": "defect",
+        "relationship": "one_to_many"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "list"
+    ],
+    "business_actions": [
+      "define",
+      "classify"
+    ],
+    "query_examples": [
+      "List all defect types",
+      "What is defect code C123?",
+      "Show defect categories"
+    ]
+  },
+  "claim": {
+    "aliases": [
+      "warranty claim",
+      "insurance claim",
+      "reimbursement",
+      "settlement",
+      "replacement",
+      "reimbursement request",
+      "warranty issue",
+      "rejected claim",
+      "pending claim",
+      "approved claim",
+      "claim request",
+      "compensation",
+      "claim case"
+    ],
+    "synonyms": [
+      "case",
+      "filing",
+      "request",
+      "application",
+      "submission"
+    ],
+    "business_keywords": [
+      "claim number",
+      "claim date",
+      "claim amount",
+      "status",
+      "settled amount",
+      "approval date",
+      "rejection reason"
+    ],
+    "plural": "claims",
+    "confidence": 0.95,
+    "description": "A claim is a formal request for compensation or replacement due to tyre failure, defect, or warranty coverage.",
+    "related_entities": [
+      "tyre",
+      "vehicle",
+      "warranty",
+      "supplier",
+      "purchase"
+    ],
+    "canonical_table": "claims",
+    "primary_identifier": "claim_number",
+    "identifier_candidates": [
+      "claim_number",
+      "claim_id",
+      "id",
+      "reference_no"
+    ],
+    "default_sort": "claim_date",
+    "default_display": [
+      "claim_number",
+      "claim_date",
+      "claim_amount",
+      "claim_status",
+      "tyre_id"
+    ],
+    "important_attributes": [
+      "claim_number",
+      "claim_date",
+      "claim_amount",
+      "claim_status",
+      "claim_reference"
+    ],
+    "canonical_entity": "claim",
+    "candidate_tables": [
+      "claims",
+      "tbl_claim",
+      "claim_requests"
+    ],
+    "business_category": "transaction",
+    "lifecycle_stage": "claim",
+    "default_relationships": [
+      {
+        "entity": "tyre",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "vehicle",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "warranty",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "supplier",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "purchase",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "status",
+      "approval",
+      "analytics",
+      "count"
+    ],
+    "business_actions": [
+      "file",
+      "approve",
+      "reject",
+      "settle",
+      "review"
+    ],
+    "query_examples": [
+      "Show claim number CLM-12345",
+      "Pending claims",
+      "Total claim amount this year",
+      "Approved claims for tyre 203"
+    ]
+  },
+  "warranty": {
+    "aliases": [
+      "guarantee",
+      "coverage",
+      "protection plan",
+      "warranty period",
+      "warranty coverage",
+      "manufacturer warranty",
+      "extended warranty"
+    ],
+    "synonyms": [
+      "warranty period",
+      "warranty terms",
+      "warranty coverage",
+      "protection"
+    ],
+    "business_keywords": [
+      "warranty start",
+      "warranty end",
+      "coverage details",
+      "exclusions",
+      "terms",
+      "validity",
+      "remaining warranty"
+    ],
+    "plural": "warranties",
+    "confidence": 0.9,
+    "description": "A warranty represents the manufacturer's or supplier's guarantee covering tyre defects or premature failure within a specified period and conditions.",
+    "related_entities": [
+      "tyre",
+      "claim",
+      "supplier",
+      "purchase"
+    ],
+    "canonical_table": "warranties",
+    "primary_identifier": "warranty_id",
+    "identifier_candidates": [
+      "warranty_id",
+      "id",
+      "warranty_number"
+    ],
+    "default_sort": "warranty_start",
+    "default_display": [
+      "warranty_id",
+      "tyre_id",
+      "warranty_start",
+      "warranty_end",
+      "warranty_terms"
+    ],
+    "important_attributes": [
+      "warranty_start",
+      "warranty_end",
+      "warranty_terms"
+    ],
+    "canonical_entity": "warranty",
+    "candidate_tables": [
+      "warranties",
+      "tbl_warranty"
+    ],
+    "business_category": "agreement",
+    "lifecycle_stage": "warranty",
+    "default_relationships": [
+      {
+        "entity": "tyre",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "claim",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "supplier",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "purchase",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "analytics"
+    ],
+    "business_actions": [
+      "create",
+      "renew",
+      "expire",
+      "claim"
+    ],
+    "query_examples": [
+      "Show warranty for tyre 203",
+      "Warranty expiry date",
+      "Warranties expiring soon"
+    ]
+  },
+  "inventory": {
+    "aliases": [
+      "stock",
+      "warehouse",
+      "store",
+      "inventory item",
+      "stock item",
+      "godown",
+      "depot",
+      "yard",
+      "stockyard",
+      "storage",
+      "inventory stock",
+      "warehouse stock",
+      "storage location"
+    ],
+    "synonyms": [
+      "supply",
+      "reserve",
+      "inventory unit",
+      "stock holding"
+    ],
+    "business_keywords": [
+      "quantity",
+      "location",
+      "warehouse",
+      "bin",
+      "shelf",
+      "stock count",
+      "available stock",
+      "reserved stock",
+      "reorder level"
+    ],
+    "plural": "inventories",
+    "confidence": 0.95,
+    "description": "Inventory tracks the quantity and location of tyres available in warehouses, depots, or branches for sale, installation, or replacement.",
+    "related_entities": [
+      "tyre",
+      "branch",
+      "supplier",
+      "purchase"
+    ],
+    "canonical_table": "inventory_items",
+    "primary_identifier": "inventory_id",
+    "identifier_candidates": [
+      "inventory_id",
+      "id",
+      "stock_id"
+    ],
+    "default_sort": "inventory_id",
+    "default_display": [
+      "inventory_id",
+      "tyre_id",
+      "quantity",
+      "location",
+      "warehouse_name"
+    ],
+    "important_attributes": [
+      "inventory_quantity",
+      "inventory_location",
+      "warehouse_name",
+      "branch_id"
+    ],
+    "canonical_entity": "inventory",
+    "candidate_tables": [
+      "inventory_items",
+      "stock",
+      "warehouse_stock",
+      "inventory"
+    ],
+    "business_category": "asset",
+    "lifecycle_stage": "inventory",
+    "default_relationships": [
+      {
+        "entity": "tyre",
+        "relationship": "one_to_one"
+      },
+      {
+        "entity": "branch",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "supplier",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "purchase",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "count",
+      "analytics",
+      "inventory"
+    ],
+    "business_actions": [
+      "stock",
+      "reorder",
+      "transfer",
+      "count",
+      "adjust"
+    ],
+    "query_examples": [
+      "Show inventory for tyre 203",
+      "Low stock items",
+      "Warehouse stock count",
+      "How many tyres in stock?"
+    ]
+  },
+  "supplier": {
+    "aliases": [
+      "vendor",
+      "dealer",
+      "distributor",
+      "manufacturer",
+      "seller",
+      "OEM",
+      "original equipment manufacturer",
+      "tyre supplier",
+      "parts supplier",
+      "retread service provider"
+    ],
+    "synonyms": [
+      "provider",
+      "source",
+      "supply chain partner",
+      "vendor partner",
+      "OEM partner"
+    ],
+    "business_keywords": [
+      "supplier name",
+      "contact",
+      "phone",
+      "email",
+      "address",
+      "supplier id",
+      "gst",
+      "pan",
+      "rating"
+    ],
+    "plural": "suppliers",
+    "confidence": 0.95,
+    "description": "A supplier is an external entity that provides tyres, retreading services, or other products to the fleet.",
+    "related_entities": [
+      "purchase",
+      "tyre",
+      "retread",
+      "claim",
+      "warranty"
+    ],
+    "canonical_table": "suppliers",
+    "primary_identifier": "supplier_id",
+    "identifier_candidates": [
+      "supplier_id",
+      "id",
+      "supplier_code"
+    ],
+    "default_sort": "supplier_name",
+    "default_display": [
+      "supplier_id",
+      "supplier_name",
+      "contact",
+      "address"
+    ],
+    "important_attributes": [
+      "supplier_name",
+      "supplier_contact",
+      "supplier_id"
+    ],
+    "canonical_entity": "supplier",
+    "candidate_tables": [
+      "suppliers",
+      "vendors",
+      "tbl_supplier"
+    ],
+    "business_category": "master_data",
+    "lifecycle_stage": "supplier",
+    "default_relationships": [
+      {
+        "entity": "purchase",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "tyre",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "retread",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "claim",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "warranty",
+        "relationship": "one_to_many"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "list",
+      "analytics"
+    ],
+    "business_actions": [
+      "supply",
+      "deliver",
+      "replace",
+      "rate"
+    ],
+    "query_examples": [
+      "Show supplier MRF",
+      "List all suppliers",
+      "Top 5 suppliers by purchase volume"
+    ]
+  },
+  "purchase": {
+    "aliases": [
+      "order",
+      "procurement",
+      "buy",
+      "acquisition",
+      "invoice",
+      "transaction",
+      "purchase order",
+      "po",
+      "receiving",
+      "incoming stock"
+    ],
+    "synonyms": [
+      "transaction",
+      "purchase order",
+      "receiving",
+      "stock receipt"
+    ],
+    "business_keywords": [
+      "purchase order number",
+      "purchase date",
+      "purchase cost",
+      "invoice number",
+      "po",
+      "receipt date",
+      "delivery date"
+    ],
+    "plural": "purchases",
+    "confidence": 0.95,
+    "description": "A purchase records the acquisition of tyres from a supplier, including order details, cost, invoice number, and date.",
+    "related_entities": [
+      "tyre",
+      "supplier",
+      "inventory",
+      "branch"
+    ],
+    "canonical_table": "purchases",
+    "primary_identifier": "purchase_order_number",
+    "identifier_candidates": [
+      "purchase_order_number",
+      "po_number",
+      "id",
+      "invoice_number"
+    ],
+    "default_sort": "purchase_date",
+    "default_display": [
+      "purchase_order_number",
+      "purchase_date",
+      "purchase_cost",
+      "supplier_id",
+      "invoice_number"
+    ],
+    "important_attributes": [
+      "purchase_order_number",
+      "purchase_date",
+      "purchase_cost",
+      "purchase_price",
+      "invoice_number"
+    ],
+    "canonical_entity": "purchase",
+    "candidate_tables": [
+      "purchases",
+      "purchase_orders",
+      "procurement"
+    ],
+    "business_category": "transaction",
+    "lifecycle_stage": "purchase",
+    "default_relationships": [
+      {
+        "entity": "tyre",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "supplier",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "inventory",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "branch",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "count",
+      "analytics"
+    ],
+    "business_actions": [
+      "order",
+      "receive",
+      "invoice",
+      "track"
+    ],
+    "query_examples": [
+      "Show purchase order PO-12345",
+      "Total purchase cost this month",
+      "Purchases from MRF",
+      "Pending orders"
+    ]
+  },
+  "branch": {
+    "aliases": [
+      "depot",
+      "location",
+      "site",
+      "office",
+      "outlet",
+      "warehouse",
+      "terminal",
+      "yard",
+      "godown"
+    ],
+    "synonyms": [
+      "facility",
+      "base",
+      "terminal",
+      "site office",
+      "regional office"
+    ],
+    "business_keywords": [
+      "branch name",
+      "city",
+      "state",
+      "region",
+      "address",
+      "pincode",
+      "contact"
+    ],
+    "plural": "branches",
+    "confidence": 0.95,
+    "description": "A branch is a physical location where fleet operations, tyre storage, maintenance, and inspections occur.",
+    "related_entities": [
+      "vehicle",
+      "tyre",
+      "inventory",
+      "fleet",
+      "user"
+    ],
+    "canonical_table": "branches",
+    "primary_identifier": "branch_id",
+    "identifier_candidates": [
+      "branch_id",
+      "id",
+      "branch_code"
+    ],
+    "default_sort": "branch_name",
+    "default_display": [
+      "branch_id",
+      "branch_name",
+      "branch_city",
+      "branch_state"
+    ],
+    "important_attributes": [
+      "branch_name",
+      "branch_city",
+      "branch_state",
+      "branch_id"
+    ],
+    "canonical_entity": "branch",
+    "candidate_tables": [
+      "branches",
+      "depots",
+      "locations"
+    ],
+    "business_category": "organization",
+    "lifecycle_stage": "branch",
+    "default_relationships": [
+      {
+        "entity": "vehicle",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "tyre",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "inventory",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "fleet",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "user",
+        "relationship": "one_to_many"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "list",
+      "analytics"
+    ],
+    "business_actions": [
+      "manage",
+      "report",
+      "inventory"
+    ],
+    "query_examples": [
+      "Show branch Mumbai",
+      "List all branches",
+      "Tyres in Jaipur branch"
+    ]
+  },
+  "fleet": {
+    "aliases": [
+      "fleet group",
+      "division",
+      "fleet segment",
+      "company fleet",
+      "operations",
+      "transport division",
+      "business unit",
+      "route",
+      "customer fleet",
+      "fleet pool",
+      "vehicle pool",
+      "truck fleet",
+      "bus fleet"
+    ],
+    "synonyms": [
+      "vehicle pool",
+      "transportation fleet",
+      "truck fleet",
+      "fleet operations",
+      "transport operations"
+    ],
+    "business_keywords": [
+      "fleet id",
+      "fleet name",
+      "fleet size",
+      "fleet type",
+      "operating region",
+      "average health",
+      "fleet score"
+    ],
+    "plural": "fleets",
+    "confidence": 0.9,
+    "description": "A fleet represents a collection of vehicles managed as a group, often by a business unit or geographic region.",
+    "related_entities": [
+      "vehicle",
+      "branch",
+      "tyre",
+      "analytics"
+    ],
+    "canonical_table": "fleets",
+    "primary_identifier": "fleet_id",
+    "identifier_candidates": [
+      "fleet_id",
+      "id",
+      "fleet_code"
+    ],
+    "default_sort": "fleet_name",
+    "default_display": [
+      "fleet_id",
+      "fleet_name",
+      "fleet_type"
+    ],
+    "important_attributes": [
+      "fleet_id",
+      "fleet_name",
+      "analytics_risk_score",
+      "average_fleet_nsd"
+    ],
+    "canonical_entity": "fleet",
+    "candidate_tables": [
+      "fleets",
+      "fleet_groups",
+      "tbl_fleet"
+    ],
+    "business_category": "organization",
+    "lifecycle_stage": "fleet",
+    "default_relationships": [
+      {
+        "entity": "vehicle",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "branch",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "tyre",
+        "relationship": "one_to_many"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "analytics",
+      "count",
+      "comparison"
+    ],
+    "business_actions": [
+      "manage",
+      "report",
+      "optimize"
+    ],
+    "query_examples": [
+      "Show fleet overview",
+      "Fleet health report",
+      "Compare fleet A and B",
+      "How many vehicles in fleet?"
+    ]
+  },
+  "retread": {
+    "aliases": [
+      "recap",
+      "refurbish",
+      "retreading service",
+      "retreaded tyre",
+      "retread process",
+      "tyre retread",
+      "remanufactured tyre",
+      "retread job",
+      "casing retread"
+    ],
+    "synonyms": [
+      "remanufactured tyre",
+      "retread process",
+      "recap process"
+    ],
+    "business_keywords": [
+      "retread date",
+      "retread cost",
+      "retread provider",
+      "recap count",
+      "casing number",
+      "retread supplier"
+    ],
+    "plural": "retreads",
+    "confidence": 0.9,
+    "description": "Retread is the process of applying new tread to a worn tyre casing, extending its life and reducing costs.",
+    "related_entities": [
+      "tyre",
+      "supplier",
+      "branch"
+    ],
+    "canonical_table": "retreads",
+    "primary_identifier": "retread_id",
+    "identifier_candidates": [
+      "retread_id",
+      "id",
+      "retread_number"
+    ],
+    "default_sort": "retread_date",
+    "default_display": [
+      "retread_id",
+      "tyre_id",
+      "retread_date",
+      "retread_cost",
+      "retread_provider"
+    ],
+    "important_attributes": [
+      "retread_date",
+      "retread_cost",
+      "retread_provider",
+      "retread_count"
+    ],
+    "canonical_entity": "retread",
+    "candidate_tables": [
+      "retreads",
+      "retread_operations"
+    ],
+    "business_category": "lifecycle_event",
+    "lifecycle_stage": "retread",
+    "default_relationships": [
+      {
+        "entity": "tyre",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "supplier",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "branch",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "count",
+      "analytics"
+    ],
+    "business_actions": [
+      "perform",
+      "schedule",
+      "cost"
+    ],
+    "query_examples": [
+      "Retread history of tyre 203",
+      "Total retread cost",
+      "Retreads in 2024"
+    ]
+  },
+  "scrap": {
+    "aliases": [
+      "disposal",
+      "waste",
+      "salvage",
+      "junk",
+      "retirement",
+      "end-of-life",
+      "decommissioned tyre",
+      "scrap tyre",
+      "tyre disposal",
+      "removal"
+    ],
+    "synonyms": [
+      "end-of-life",
+      "decommissioned tyre",
+      "scrap tyre",
+      "waste tyre"
+    ],
+    "business_keywords": [
+      "scrap date",
+      "scrap reason",
+      "scrap value",
+      "disposal method",
+      "removal reason",
+      "certificate of destruction"
+    ],
+    "plural": "scraps",
+    "confidence": 0.9,
+    "description": "Scrap records the disposal of tyres that have reached end-of-life, have critical defects, or are no longer usable.",
+    "related_entities": [
+      "tyre",
+      "branch"
+    ],
+    "canonical_table": "scraps",
+    "primary_identifier": "scrap_id",
+    "identifier_candidates": [
+      "scrap_id",
+      "id",
+      "scrap_number"
+    ],
+    "default_sort": "scrap_date",
+    "default_display": [
+      "scrap_id",
+      "tyre_id",
+      "scrap_date",
+      "scrap_reason",
+      "scrap_value"
+    ],
+    "important_attributes": [
+      "scrap_date",
+      "scrap_reason",
+      "scrap_value"
+    ],
+    "canonical_entity": "scrap",
+    "candidate_tables": [
+      "scraps",
+      "disposals",
+      "scrap_log"
+    ],
+    "business_category": "lifecycle_event",
+    "lifecycle_stage": "scrap",
+    "default_relationships": [
+      {
+        "entity": "tyre",
+        "relationship": "one_to_one"
+      },
+      {
+        "entity": "branch",
+        "relationship": "many_to_one"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "count",
+      "analytics"
+    ],
+    "business_actions": [
+      "scrap",
+      "dispose",
+      "salvage"
+    ],
+    "query_examples": [
+      "Scrap history",
+      "Why was tyre 203 scrapped?",
+      "Total scrap value"
+    ]
+  },
+  "user": {
+    "aliases": [
+      "employee",
+      "staff",
+      "operator",
+      "engineer",
+      "inspector",
+      "manager",
+      "fleet manager",
+      "transport manager",
+      "admin",
+      "administrator",
+      "store manager",
+      "maintenance manager",
+      "procurement manager",
+      "driver",
+      "mechanic",
+      "technician",
+      "supervisor",
+      "dispatcher"
+    ],
+    "synonyms": [
+      "person",
+      "individual",
+      "account",
+      "staff member",
+      "team member"
+    ],
+    "business_keywords": [
+      "user name",
+      "email",
+      "role",
+      "department",
+      "user id",
+      "employee id",
+      "phone",
+      "access level"
+    ],
+    "plural": "users",
+    "confidence": 0.95,
+    "description": "A user represents a person who interacts with the system, such as a fleet manager, inspector, or administrator.",
+    "related_entities": [
+      "branch",
+      "fleet",
+      "inspection"
+    ],
+    "canonical_table": "users",
+    "primary_identifier": "user_id",
+    "identifier_candidates": [
+      "user_id",
+      "id",
+      "email",
+      "employee_id"
+    ],
+    "default_sort": "user_name",
+    "default_display": [
+      "user_id",
+      "user_name",
+      "email",
+      "role"
+    ],
+    "important_attributes": [
+      "user_name",
+      "email",
+      "role"
+    ],
+    "canonical_entity": "user",
+    "candidate_tables": [
+      "users",
+      "user_accounts",
+      "employees"
+    ],
+    "business_category": "master_data",
+    "lifecycle_stage": "user",
+    "default_relationships": [
+      {
+        "entity": "branch",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "fleet",
+        "relationship": "many_to_one"
+      },
+      {
+        "entity": "inspection",
+        "relationship": "one_to_many"
+      }
+    ],
+    "supported_operations": [
+      "lookup",
+      "list"
+    ],
+    "business_actions": [
+      "manage",
+      "assign",
+      "authorize"
+    ],
+    "query_examples": [
+      "Show user john.doe",
+      "List all fleet managers",
+      "Inspectors in branch Mumbai"
+    ]
+  },
+  "company": {
+    "aliases": [
+      "organisation",
+      "enterprise",
+      "corporation",
+      "business",
+      "firm",
+      "group",
+      "holding",
+      "parent company",
+      "corporate"
+    ],
+    "synonyms": [
+      "group",
+      "holding",
+      "parent company",
+      "corporate",
+      "organisation"
+    ],
+    "business_keywords": [
+      "company name",
+      "gst",
+      "registration number",
+      "industry",
+      "sector",
+      "cin",
+      "pan"
+    ],
+    "plural": "companies",
+    "confidence": 0.9,
+    "description": "The company represents the owning entity of the fleet, typically the organisation that operates the vehicles and tyres.",
+    "related_entities": [
+      "branch",
+      "fleet",
+      "user"
+    ],
+    "canonical_table": "companies",
+    "primary_identifier": "company_id",
+    "identifier_candidates": [
+      "company_id",
+      "id",
+      "cin",
+      "gstin"
+    ],
+    "default_sort": "company_name",
+    "default_display": [
+      "company_id",
+      "company_name",
+      "gst"
+    ],
+    "important_attributes": [
+      "company_name"
+    ],
+    "canonical_entity": "company",
+    "candidate_tables": [
+      "companies",
+      "organisations",
+      "corporate"
+    ],
+    "business_category": "organization",
+    "lifecycle_stage": "company",
+    "default_relationships": [
+      {
+        "entity": "branch",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "fleet",
+        "relationship": "one_to_many"
+      },
+      {
+        "entity": "user",
+        "relationship": "one_to_many"
+      }
+    ],
+    "supported_operations": [
+      "lookup"
+    ],
+    "business_actions": [
+      "manage",
+      "report"
+    ],
+    "query_examples": [
+      "Show company details",
+      "Company fleet overview"
+    ]
+  }
+}

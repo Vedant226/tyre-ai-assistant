@@ -1,0 +1,57 @@
+{
+  "guest": {
+    "label": "Guest",
+    "capabilities": ["knowledge"],
+    "scope": "none"
+  },
+  "member": {
+    "label": "Registered Member",
+    "capabilities": ["knowledge", "tyre_lookup", "recommendations", "analytics"],
+    "scope": "self"
+  },
+  "fleet_manager": {
+    "label": "Fleet Manager",
+    "capabilities": [
+      "knowledge", "tyre_lookup", "analytics", "predictions",
+      "recommendations", "reports", "claims", "inventory",
+      "exports", "database_info", "db_query"
+    ],
+    "scope": "organization"
+  },
+  "transport_manager": {
+    "label": "Transport Manager",
+    "capabilities": [
+      "knowledge", "tyre_lookup", "analytics", "recommendations",
+      "reports", "database_info", "db_query"
+    ],
+    "scope": "assigned"
+  },
+  "tyre_engineer": {
+    "label": "Tyre Engineer",
+    "capabilities": [
+      "knowledge", "tyre_lookup", "recommendations", "predictions",
+      "database_info"
+    ],
+    "scope": "assigned"
+  },
+  "store_manager": {
+    "label": "Store / Inventory Manager",
+    "capabilities": ["knowledge", "inventory"],
+    "scope": "organization"
+  },
+  "retreader": {
+    "label": "Retreader",
+    "capabilities": ["knowledge", "retread"],
+    "scope": "assigned"
+  },
+  "scrap_dealer": {
+    "label": "Scrap Dealer",
+    "capabilities": ["knowledge", "scrap"],
+    "scope": "assigned"
+  },
+  "administrator": {
+    "label": "Administrator",
+    "capabilities": ["*"],
+    "scope": "all"
+  }
+}

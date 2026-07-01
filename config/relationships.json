@@ -1,0 +1,52 @@
+{
+  "relationships": [
+    {
+      "from": "tyre_details",
+      "to": "tyre_details_defects",
+      "source_column": "serial_no",
+      "target_column": "serial_no",
+      "priority": 100,
+      "relationship_type": "ONE_TO_MANY"
+    },
+    {
+      "from": "tyre_details",
+      "to": "inspection_details",
+      "source_column": "serial_no",
+      "target_column": "serial_no",
+      "priority": 100,
+      "relationship_type": "ONE_TO_MANY"
+    },
+    {
+      "from": "tyre_details",
+      "to": "claim_details",
+      "source_column": "serial_no",
+      "target_column": "serial_no",
+      "priority": 100,
+      "relationship_type": "ONE_TO_MANY"
+    },
+    {
+      "from": "tyre_details",
+      "to": "retreading_details",
+      "source_column": "serial_no",
+      "target_column": "serial_no",
+      "priority": 100,
+      "relationship_type": "ONE_TO_MANY"
+    },
+    {
+      "from": "tyre_details",
+      "to": "vehicle_details",
+      "source_column": "vehicle_id",
+      "target_column": "id",
+      "priority": 100,
+      "relationship_type": "MANY_TO_ONE"
+    },
+    {
+      "from": "vehicle_details",
+      "to": "branch",
+      "source_column": "branch_id",
+      "target_column": "id",
+      "priority": 90,
+      "relationship_type": "MANY_TO_ONE"
+    }
+  ]
+}

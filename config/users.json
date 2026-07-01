@@ -1,0 +1,81 @@
+{
+  "_comment": "Demo user directory. In production this would be a DB table with hashed passwords / SSO. Passwords here are plaintext demo only.",
+  "users": {
+    "fleet.demo": {
+      "password": "demo",
+      "name": "Priya Sharma",
+      "organization": "Regrip Logistics",
+      "company": "Regrip",
+      "role": "fleet_manager",
+      "plan": "enterprise",
+      "entity_id": 1,
+      "assigned_fleet": "FLEET-NORTH",
+      "assigned_vehicles": [1, 59, 68],
+      "assigned_tyres": [],
+      "language": "english"
+    },
+    "transport.demo": {
+      "password": "demo",
+      "name": "Rakesh Kumar",
+      "organization": "Regrip Logistics",
+      "company": "Regrip",
+      "role": "transport_manager",
+      "plan": "professional",
+      "entity_id": 1,
+      "assigned_fleet": "FLEET-NORTH",
+      "assigned_vehicles": [59],
+      "assigned_tyres": [],
+      "language": "hinglish"
+    },
+    "engineer.demo": {
+      "password": "demo",
+      "name": "Anil Verma",
+      "organization": "Regrip Logistics",
+      "company": "Regrip",
+      "role": "tyre_engineer",
+      "plan": "professional",
+      "entity_id": 1,
+      "assigned_fleet": "FLEET-NORTH",
+      "assigned_vehicles": [],
+      "assigned_tyres": [203, 205, 210],
+      "language": "english"
+    },
+    "member.demo": {
+      "password": "demo",
+      "name": "Sunita Rao",
+      "organization": "Independent",
+      "company": "",
+      "role": "member",
+      "plan": "member",
+      "assigned_fleet": "",
+      "assigned_vehicles": [],
+      "assigned_tyres": [204, 211],
+      "language": "english"
+    },
+    "store.demo": {
+      "password": "demo",
+      "name": "Mohan Lal",
+      "organization": "Regrip Logistics",
+      "company": "Regrip",
+      "role": "store_manager",
+      "plan": "professional",
+      "entity_id": 1,
+      "assigned_fleet": "",
+      "assigned_vehicles": [],
+      "assigned_tyres": [],
+      "language": "english"
+    },
+    "admin.demo": {
+      "password": "demo",
+      "name": "System Admin",
+      "organization": "Regrip Logistics",
+      "company": "Regrip",
+      "role": "administrator",
+      "plan": "enterprise",
+      "assigned_fleet": "ALL",
+      "assigned_vehicles": [],
+      "assigned_tyres": [],
+      "language": "english"
+    }
+  }
+}
